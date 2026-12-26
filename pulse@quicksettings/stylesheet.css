@@ -1,0 +1,1576 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+/* Copyright (C) 2026 a.lechoev */
+
+/* Pulse Quick Settings
+ * Backdrop blur sits on .pulse-blur-plate, outside the BoxPointer.
+ * The tinted scrim sits on .pulse-shell.
+ * Outer .pulse-menu stays transparent so the blurred desktop shows through.
+ * Tiles keep a local tint and a 1px rim; they do not carry their own BlurEffect.
+ */
+
+.pulse-menu StBoxPointer,
+.pulse-menu .box-pointer {
+    -arrow-base: 0px;
+    -arrow-rise: 0px;
+}
+
+.pulse-menu,
+.pulse-menu .popup-menu-content,
+.pulse-menu .quick-settings {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+.pulse-menu-box {
+    spacing: 0;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* Sibling of the Quick Settings menu. One blurred plate for the whole panel. */
+.pulse-blur-plate {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* Frosted card: the fill is a tinted scrim over the blur plate.
+ * Corner rounding + hairline border come from the GLSL mask (not CSS radius). */
+.pulse-shell {
+    spacing: 0;
+    padding: 16px;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background-color: rgba(32, 32, 36, 0.88);
+}
+
+/* Separate edit window. Solid while SETTINGS_USE_GLASS is off. */
+.pulse-settings-shell {
+    spacing: 0;
+    padding: 20px;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background-color: rgb(32, 32, 36);
+}
+
+.pulse-panel {
+    spacing: 14px;
+    padding: 2px;
+}
+
+.pulse-body {
+    spacing: 14px;
+}
+
+.pulse-sidebar-scroll {
+    padding: 0 18px 0 0;
+}
+
+.pulse-sidebar-scroll StScrollBar,
+.pulse-sidebar-scroll .vscrollbar {
+    width: 8px;
+    padding: 2px 0 2px 0;
+    margin-left: 14px;
+}
+
+.pulse-sidebar-scroll .vscrollbar StBin,
+.pulse-sidebar-scroll StScrollBar StBin {
+    background-color: rgba(255, 255, 255, 0.28);
+    border-radius: 4px;
+}
+
+.pulse-sidebar {
+    spacing: 0;
+    padding: 0;
+}
+
+.pulse-editor-nav {
+    spacing: 12px;
+    padding: 4px 16px 10px 8px;
+    background-color: transparent;
+    border-radius: 18px;
+}
+
+.pulse-editor-sections {
+    spacing: 6px;
+}
+
+.pulse-editor-section {
+    border-radius: 12px;
+    padding: 8px 10px;
+    background-color: transparent;
+}
+
+.pulse-editor-section:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.pulse-editor-section-active {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.pulse-editor-section-box {
+    spacing: 10px;
+}
+
+.pulse-editor-section-icon,
+.pulse-editor-section-title {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.pulse-editor-content {
+    spacing: 12px;
+    padding: 4px 8px 8px 20px;
+    background-color: transparent;
+    border-radius: 18px;
+}
+
+.pulse-editor-header {
+    spacing: 10px;
+    min-height: 24px;
+    height: 24px;
+}
+
+.pulse-editor-stack,
+.pulse-editor-page {
+    spacing: 12px;
+}
+
+.pulse-editor-stack {
+    padding-right: 16px;
+}
+
+.pulse-editor-presets {
+    spacing: 8px;
+}
+
+.pulse-editor-choice-active {
+    background-color: rgba(255, 255, 255, 0.20);
+}
+
+.pulse-editor-note {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.82em;
+}
+
+.pulse-editor-actions {
+    spacing: 6px;
+}
+
+.pulse-editor-cancel,
+.pulse-editor-done {
+    height: 22px;
+    min-height: 22px;
+    border-radius: 8px;
+    padding: 0 8px;
+    background-color: rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.92em;
+    font-weight: 700;
+}
+
+.pulse-editor-done {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.pulse-editor-cancel:hover,
+.pulse-editor-done:hover {
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+.pulse-sidebar-body {
+    spacing: 22px;
+}
+
+.pulse-sidebar-settings {
+    spacing: 12px;
+    padding: 2px 8px 0 2px;
+}
+
+.pulse-sidebar-catalog {
+    spacing: 10px;
+    padding: 2px 4px 0 8px;
+}
+
+.pulse-sidebar-heading {
+    padding: 0 2px 0 2px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.02em;
+    font-weight: 700;
+}
+
+.pulse-sidebar-split {
+    width: 1px;
+    min-width: 1px;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.pulse-sidebar-rule {
+    height: 1px;
+    min-height: 1px;
+    margin: 10px 4px 6px 4px;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.pulse-sidebar-search {
+    min-height: 34px;
+    border-radius: 12px;
+    padding: 6px 10px;
+    background-color: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.pulse-sidebar-list {
+    spacing: 12px;
+    padding: 4px 8px 16px 4px;
+}
+
+.pulse-sidebar-category {
+    padding: 14px 6px 6px 6px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.82em;
+    font-weight: 700;
+}
+
+.pulse-sidebar-item {
+    border-radius: 18px;
+    padding: 14px 16px;
+    min-height: 48px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.pulse-sidebar-item:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.pulse-sidebar-item-grouped,
+.pulse-sidebar-item-full,
+.pulse-sidebar-item-missing {
+    opacity: 0.62;
+}
+
+.pulse-sidebar-item-box {
+    spacing: 14px;
+}
+
+.pulse-sidebar-item-icon,
+.pulse-sidebar-item-title {
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.pulse-sidebar-item-action {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.82em;
+}
+
+.pulse-header {
+    spacing: 8px;
+    padding: 0 2px 2px 2px;
+}
+
+.pulse-battery {
+    spacing: 4px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.pulse-battery-icon {
+    icon-size: 16px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.pulse-battery-label {
+    font-size: 0.9em;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.pulse-edit-button,
+.pulse-cancel-button,
+.pulse-power-button {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: none;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.pulse-edit-button:hover,
+.pulse-cancel-button:hover,
+.pulse-power-button:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.pulse-edit-button:active,
+.pulse-panel-edit .pulse-edit-button {
+    background-color: rgba(255, 255, 255, 0.16);
+    border: none;
+}
+
+.pulse-cancel-button:active,
+.pulse-power-button:active {
+    background-color: rgba(255, 255, 255, 0.18);
+    border: none;
+}
+
+.pulse-edit-icon,
+.pulse-cancel-icon,
+.pulse-power-icon {
+    icon-size: 12px;
+    width: 12px;
+    height: 12px;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.pulse-header-color-target,
+.pulse-header-color-target:hover {
+    border: 2px solid rgba(255, 255, 255, 0.96);
+}
+
+.pulse-power-menu,
+.pulse-tile-menu {
+    border-radius: 16px;
+}
+
+.pulse-tile-menu,
+.pulse-tile-menu.popup-menu,
+.pulse-tile-menu.popup-menu-boxpointer {
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    -arrow-base: 0px;
+    -arrow-rise: 0px;
+    -arrow-border-width: 0px;
+    -boxpointer-gap: 0px;
+}
+
+.pulse-tile-menu .popup-menu-content {
+    margin: 0;
+}
+
+.pulse-tile-menu .bt-menu-placeholder,
+.pulse-tile-menu .popup-menu-item.bt-menu-placeholder {
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    opacity: 0;
+}
+
+.pulse-power-menu .popup-menu-content,
+.pulse-tile-menu .popup-menu-content {
+    background-color: #36363a;
+    border: 1px solid #424247;
+    border-radius: 16px;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+}
+
+.pulse-tile-menu .popup-menu-content {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.pulse-tile-menu .quick-toggle-menu {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+}
+
+.pulse-grid {
+    padding: 0;
+}
+
+.pulse-pager {
+    background-color: transparent;
+}
+
+.pulse-page-dots {
+    spacing: 6px;
+    padding: 6px 0 2px 0;
+}
+
+.pulse-page-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+.pulse-page-dot-active {
+    background-color: rgba(255, 255, 255, 0.88);
+}
+
+.pulse-slot-hint {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+}
+
+.pulse-tile {
+    min-width: 56px;
+    min-height: 56px;
+    border-radius: 28px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: rgba(255, 255, 255, 0.96);
+    box-shadow: none;
+    transition-duration: 180ms;
+}
+
+.pulse-tile-button {
+    border-radius: 28px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* St.Button focus uses the theme accent ring. Tile selection keeps its own outline. */
+.pulse-tile-button:focus,
+.pulse-tile-button:focus:hover,
+.pulse-tile-button:checked,
+.pulse-tile-button:checked:focus,
+.pulse-tile-button:checked:hover,
+.pulse-tile-button:checked:focus:hover {
+    background-color: transparent;
+    box-shadow: none !important;
+}
+
+.pulse-tile-center {
+    spacing: 0;
+}
+
+.pulse-tile:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Active accents: Material You / macOS inspired */
+.pulse-tile-on {
+    background-color: rgba(10, 132, 255, 0.88);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: none;
+}
+
+.pulse-tile-on:hover {
+    background-color: rgba(10, 132, 255, 0.96);
+}
+
+.pulse-tile-wifi.pulse-tile-on {
+    background-color: rgba(10, 132, 255, 0.90);
+}
+
+.pulse-tile-bluetooth.pulse-tile-on {
+    background-color: rgba(64, 156, 255, 0.92);
+}
+
+.pulse-tile-airplane.pulse-tile-on {
+    background-color: rgba(255, 149, 0, 0.92);
+    box-shadow: none;
+}
+
+.pulse-tile-night-light.pulse-tile-on {
+    background-color: rgba(255, 179, 64, 0.92);
+    box-shadow: none;
+}
+
+.pulse-tile-dark-mode.pulse-tile-on {
+    background-color: rgba(94, 92, 230, 0.92);
+    box-shadow: none;
+}
+
+.pulse-tile-power.pulse-tile-on {
+    background-color: rgba(48, 209, 120, 0.90);
+    box-shadow: none;
+}
+
+.pulse-tile-vpn.pulse-tile-on {
+    background-color: rgba(100, 210, 255, 0.88);
+    box-shadow: none;
+}
+
+.pulse-tile-edit {
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: none;
+}
+
+.pulse-slider-tile.pulse-tile-edit {
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: none;
+}
+
+.pulse-tile-dragging {
+    opacity: 0.78;
+}
+
+.pulse-tile-resizing {
+    opacity: 0.92;
+}
+
+.pulse-resize-handle,
+.pulse-resize-arc {
+    background-color: transparent;
+}
+
+.pulse-tile-hide {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    background-color: rgba(0, 0, 0, 0.45);
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.96);
+    transition-duration: 140ms;
+}
+
+.pulse-tile-hide:hover {
+    background-color: rgba(0, 0, 0, 0.62);
+    color: rgba(255, 255, 255, 1.0);
+}
+
+.pulse-tile-hide StIcon {
+    icon-size: 11px;
+}
+
+.pulse-panel-edit .pulse-tile,
+.pulse-panel-edit .pulse-slider-tile,
+.pulse-panel-edit .pulse-media-tile {
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.34);
+}
+
+.pulse-panel-edit .pulse-tile.pulse-tile-chrome,
+.pulse-panel-edit .pulse-slider-tile.pulse-tile-chrome,
+.pulse-panel-edit .pulse-media-tile.pulse-tile-chrome,
+.pulse-tile-dragging,
+.pulse-tile-resizing {
+    border-color: rgba(255, 255, 255, 0.92);
+}
+
+.pulse-tile-text {
+    spacing: 2px;
+}
+
+.pulse-tile-title {
+    color: rgba(255, 255, 255, 0.96);
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.pulse-tile-subtitle {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.68em;
+}
+
+.pulse-tile-mode-stack .pulse-tile-title,
+.pulse-tile-mode-stack .pulse-tile-subtitle {
+    text-align: center;
+}
+
+.pulse-tile-on .pulse-tile-title,
+.pulse-tile-on .pulse-tile-subtitle {
+    color: rgba(255, 255, 255, 0.98);
+}
+
+.pulse-tile-icon {
+    icon-size: 48px;
+    color: rgba(255, 255, 255, 0.96);
+    box-shadow: none;
+}
+
+.pulse-tile-on .pulse-tile-icon {
+    color: rgba(255, 255, 255, 1.0);
+}
+
+.pulse-tile-merge-target {
+    border: 2px solid rgba(10, 132, 255, 0.95);
+    box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.22),
+                0 12px 28px rgba(10, 132, 255, 0.28);
+    background-color: rgba(10, 132, 255, 0.28);
+}
+
+/* Group tile stays glass even if a member is active. */
+.pulse-tile-group,
+.pulse-tile-group:hover,
+.pulse-tile-group.pulse-tile-on,
+.pulse-tile-group.pulse-tile-on:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: none;
+}
+
+.pulse-tile-group-member {
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.pulse-tile-group-member:hover,
+.pulse-tile-group-member:active,
+.pulse-tile-group-member:focus,
+.pulse-tile-group-member:focus:hover,
+.pulse-tile-group-member:checked,
+.pulse-tile-group-member:checked:focus {
+    background-color: transparent;
+    box-shadow: none !important;
+}
+
+.pulse-tile-group-member-shell {
+    background-color: transparent;
+}
+
+.pulse-tile-group-glow {
+    border-radius: 999px;
+    background-color: rgba(10, 132, 255, 0.92);
+    box-shadow: none;
+}
+
+.pulse-tile-group-glow-wifi {
+    background-color: rgba(10, 132, 255, 0.92);
+    box-shadow: none;
+}
+
+.pulse-tile-group-glow-bluetooth {
+    background-color: rgba(64, 156, 255, 0.94);
+    box-shadow: none;
+}
+
+.pulse-tile-group-glow-airplane {
+    background-color: rgba(255, 149, 0, 0.94);
+    box-shadow: none;
+}
+
+.pulse-tile-group-glow-night-light {
+    background-color: rgba(255, 179, 64, 0.94);
+    box-shadow: none;
+}
+
+.pulse-tile-group-glow-dark-mode {
+    background-color: rgba(94, 92, 230, 0.94);
+    box-shadow: none;
+}
+
+.pulse-tile-group-glow-power {
+    background-color: rgba(48, 209, 120, 0.92);
+    box-shadow: none;
+}
+
+.pulse-tile-group-glow-vpn {
+    background-color: rgba(100, 210, 255, 0.92);
+    box-shadow: none;
+}
+
+.pulse-tile-group-glow-keyboard,
+.pulse-tile-group-glow-settings,
+.pulse-tile-group-glow-screenshot,
+.pulse-tile-group-glow-lock {
+    background-color: rgba(142, 142, 147, 0.92);
+    box-shadow: none;
+}
+
+.pulse-tile-group-member-on .pulse-tile-group-icon {
+    color: rgba(255, 255, 255, 1.0);
+}
+
+.pulse-tile-group-icon {
+    icon-size: 32px;
+    color: rgba(255, 255, 255, 0.92);
+    box-shadow: none;
+}
+
+.pulse-tile-chevron {
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background-color: rgba(255, 255, 255, 0.14);
+    padding: 4px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.pulse-tile-chevron:hover {
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+.pulse-tile-chevron-icon {
+    icon-size: 12px;
+    width: 12px;
+    height: 12px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.pulse-tile-on .pulse-tile-chevron,
+.pulse-tile-on .pulse-tile-chevron-icon {
+    color: rgba(255, 255, 255, 1.0);
+}
+
+/* Same glass fill as other tiles. No box-shadow: it paints square black corners. */
+.pulse-media-tile,
+.pulse-tile.pulse-media-tile {
+    overflow: hidden;
+    border-radius: 28px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: none;
+}
+
+.pulse-panel-edit .pulse-tile.pulse-media-tile {
+    overflow: visible;
+}
+
+.pulse-tile.pulse-media-tile:hover,
+.pulse-tile.pulse-media-themed:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    box-shadow: none;
+}
+
+.pulse-tile.pulse-media-tile.pulse-tile-dragging,
+.pulse-tile.pulse-media-tile.pulse-tile-resizing,
+.pulse-media-themed.pulse-tile-dragging,
+.pulse-media-themed.pulse-tile-resizing {
+    transition-duration: 0ms;
+}
+
+.pulse-media-tint {
+    background-color: transparent;
+}
+
+.pulse-media-shell {
+    background-color: transparent;
+}
+
+.pulse-media-art {
+    border-radius: 10px;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.92);
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.pulse-media-art-icon {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.pulse-media-art-image {
+    background-color: transparent;
+}
+
+.pulse-media-art-photo {
+    background-color: transparent;
+}
+
+.pulse-media-title {
+    color: rgba(255, 255, 255, 0.98);
+    font-weight: 700;
+    font-size: 1.05em;
+}
+
+.pulse-media-subtitle {
+    color: rgba(255, 255, 255, 0.62);
+    font-weight: 500;
+    font-size: 0.82em;
+}
+
+.pulse-media-btn,
+.pulse-media-btn-main,
+.pulse-media-btn-side {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background-color: transparent;
+    background-gradient-start: transparent;
+    background-gradient-end: transparent;
+    border: none;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.pulse-media-btn:hover,
+.pulse-media-btn:focus,
+.pulse-media-btn:active,
+.pulse-media-btn:focus:hover,
+.pulse-media-btn-main:hover,
+.pulse-media-btn-main:focus,
+.pulse-media-btn-main:active,
+.pulse-media-btn-main:focus:hover {
+    background-color: transparent;
+    background-gradient-start: transparent;
+    background-gradient-end: transparent;
+    box-shadow: none !important;
+}
+
+.pulse-media-control-icon {
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.pulse-media-source {
+    padding: 0;
+    background-color: transparent;
+    border: none;
+}
+
+.pulse-media-source:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.pulse-media-source-app {
+    background-color: transparent;
+}
+
+.pulse-media-source-icon {
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.pulse-media-seek {
+    background-color: transparent;
+}
+
+.pulse-media-time {
+    color: rgba(255, 255, 255, 0.70);
+    font-size: 11px;
+    font-weight: 500;
+    font-feature-settings: "tnum";
+}
+
+.pulse-media-time-end {
+    text-align: right;
+}
+
+.pulse-media-seek-track,
+.pulse-media-seek-fill {
+    border-radius: 99px;
+}
+
+.pulse-media-seek-knob {
+    border-radius: 99px;
+}
+
+.pulse-media-wavy-seek,
+.pulse-media-tadpole-seek {
+    min-height: 40px;
+    min-width: 120px;
+}
+
+.pulse-media-tadpole-future {
+    background-color: rgba(255, 255, 255, 0.38);
+    border-radius: 2px;
+}
+
+.pulse-media-tadpole-dot,
+.pulse-media-tadpole-wave-seg {
+    background-color: rgba(255, 255, 255, 0.98);
+    border-radius: 99px;
+}
+
+.pulse-media-tadpole-knob {
+    background-color: rgba(255, 255, 255, 1.0);
+    border-radius: 99px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.40);
+}
+
+.pulse-media-tadpole-knob-hit {
+    background-color: transparent;
+}
+
+.pulse-media-themed {
+    border-color: rgba(255, 255, 255, 0.14);
+    transition-duration: 280ms;
+}
+
+.pulse-media-fg-light .pulse-media-title,
+.pulse-media-fg-light .pulse-media-subtitle,
+.pulse-media-fg-light .pulse-media-control-icon,
+.pulse-media-fg-light .pulse-media-source-icon,
+.pulse-media-fg-light .pulse-media-time {
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.pulse-media-fg-light .pulse-media-subtitle,
+.pulse-media-fg-light .pulse-media-time {
+    color: rgba(255, 255, 255, 0.70);
+}
+
+.pulse-media-fg-light .pulse-media-btn,
+.pulse-media-fg-light .pulse-media-btn-main {
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.pulse-media-fg-dark .pulse-media-title,
+.pulse-media-fg-dark .pulse-media-subtitle,
+.pulse-media-fg-dark .pulse-media-control-icon,
+.pulse-media-fg-dark .pulse-media-source-icon,
+.pulse-media-fg-dark .pulse-media-time {
+    color: rgba(18, 18, 20, 0.94);
+}
+
+.pulse-media-fg-dark .pulse-media-subtitle,
+.pulse-media-fg-dark .pulse-media-time {
+    color: rgba(18, 18, 20, 0.62);
+}
+
+.pulse-media-fg-dark .pulse-media-btn,
+.pulse-media-fg-dark .pulse-media-btn-main {
+    background-color: transparent;
+    color: rgba(18, 18, 20, 0.92);
+}
+
+.pulse-media-playing:not(.pulse-media-themed) {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.pulse-slider-tile {
+    border-radius: 28px;
+    background-color: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: none;
+    min-width: 56px;
+    min-height: 56px;
+}
+
+.pulse-slider-icon-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 21px;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.pulse-slider-icon-button:hover {
+    background-color: transparent;
+}
+
+.pulse-slider-icon {
+    icon-size: 22px;
+    color: rgba(28, 28, 32, 0.92);
+}
+
+.pulse-slider-fill {
+    background-color: #ffffff;
+}
+
+.pulse-slider-orient {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    background-color: rgba(0, 0, 0, 0.38);
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.pulse-slider-orient:hover {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.pulse-slider-orient-label {
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pulse-tray {
+    spacing: 10px;
+    padding: 10px 4px 2px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.pulse-tray-label {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.85em;
+    min-width: 56px;
+}
+
+.pulse-tray-icons {
+    spacing: 10px;
+}
+
+.pulse-tray-item {
+    width: 38px;
+    height: 38px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.12);
+    padding: 8px;
+}
+
+.pulse-tray-item:hover {
+    background-color: rgba(255, 255, 255, 0.20);
+}
+
+.pulse-panel-edit .pulse-tile,
+.pulse-panel-edit .pulse-slider-tile {
+    transition-duration: 140ms;
+}
+
+.pulse-tile-text,
+.pulse-tile-chevron,
+.pulse-tile-group-member {
+    transition-duration: 160ms;
+}
+
+.pulse-detail-overlay {
+    transition-duration: 180ms;
+}
+
+.pulse-content {
+    min-height: 120px;
+}
+
+.pulse-grid,
+.pulse-grid-host {
+    min-width: 56px;
+}
+
+.pulse-size-row {
+    spacing: 8px;
+    padding: 2px 2px 4px 0;
+}
+
+.pulse-size-label {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.82em;
+    font-weight: 600;
+}
+
+.pulse-size-slider {
+    height: 22px;
+}
+
+.pulse-detail-overlay {
+    spacing: 10px;
+    padding: 12px;
+    border-radius: 0;
+    background-color: rgba(22, 22, 26, 0.94);
+    border: none;
+}
+
+.pulse-detail-header {
+    spacing: 10px;
+    padding: 0 2px 2px 2px;
+}
+
+.pulse-detail-back {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.pulse-detail-back:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.pulse-detail-title-icon {
+    icon-size: 18px;
+}
+
+.pulse-detail-title {
+    font-weight: 600;
+    font-size: 1.02em;
+}
+
+.pulse-detail-scroll {
+    max-height: 420px;
+    background-color: transparent;
+    border: none;
+}
+
+.pulse-detail-host {
+    spacing: 4px;
+    padding: 0 0 10px 0;
+    background-color: transparent;
+    border: none;
+}
+
+.pulse-detail-host .quick-toggle-menu-container,
+.pulse-detail-host .quick-toggle-menu,
+.pulse-detail-host .popup-menu,
+.pulse-detail-host .popup-menu-content {
+    x-expand: true;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+}
+
+.pulse-detail-host .quick-toggle-menu:hover,
+.pulse-detail-host .quick-toggle-menu:focus,
+.pulse-detail-host .quick-toggle-menu:active,
+.pulse-detail-host .popup-menu-content:hover {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.pulse-detail-host .quick-toggle-menu .header {
+    height: 0;
+    padding: 0;
+    spacing-rows: 0;
+    spacing-columns: 0;
+}
+
+.pulse-detail-icon-well {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.pulse-detail-card-box,
+.pulse-detail-settings-box {
+    spacing: 8px;
+}
+
+.pulse-detail-card-text {
+    spacing: 2px;
+}
+
+.pulse-detail-card-title,
+.pulse-detail-settings-title {
+    font-weight: 600;
+    font-size: 0.98em;
+}
+
+.pulse-detail-status {
+    spacing: 6px;
+}
+
+.pulse-detail-status-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    min-height: 7px;
+    border-radius: 4px;
+    background-color: #3b9eff;
+}
+
+.pulse-detail-status-on,
+.pulse-detail-status-off {
+    font-size: 0.82em;
+}
+
+.pulse-detail-pill {
+    min-height: 26px;
+    border-radius: 13px;
+    padding: 3px 10px;
+    border: none;
+    box-shadow: none;
+    font-size: 0.82em;
+    font-weight: 600;
+}
+
+.pulse-detail-card,
+.pulse-detail-host .popup-menu-item,
+.pulse-detail-host .nm-network-item,
+.pulse-detail-host .bt-device-item {
+    padding: 8px 12px;
+    border-radius: 10px;
+    spacing: 4px;
+    min-height: 0;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: none;
+    box-shadow: none;
+    margin: 0;
+}
+
+.pulse-detail-card-on,
+.pulse-detail-host .nm-network-item.pulse-detail-card-on,
+.pulse-detail-host .bt-device-item.pulse-detail-card-on {
+    background-color: rgba(59, 158, 255, 0.16);
+}
+
+.pulse-detail-card:hover,
+.pulse-detail-host .popup-menu-item:hover,
+.pulse-detail-host .nm-network-item:hover,
+.pulse-detail-host .bt-device-item:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border: none;
+}
+
+.pulse-detail-settings {
+    padding: 8px 12px;
+    border-radius: 10px;
+    spacing: 8px;
+    min-height: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+}
+
+.pulse-detail-settings:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.pulse-detail-check,
+.pulse-detail-host .nm-network-item .popup-menu-icon {
+    color: #3b9eff;
+}
+
+.pulse-detail-host .popup-menu-item:selected,
+.pulse-detail-host .popup-menu-item:focus,
+.pulse-detail-host .popup-menu-item:active {
+    box-shadow: none;
+    border: none;
+    border-radius: 10px;
+}
+
+.pulse-detail-host .wireless-secure-icon {
+    icon-size: 10px;
+}
+
+.pulse-detail-host .bt-menu-placeholder.popup-menu-item,
+.pulse-detail-placeholder {
+    padding: 18px 12px;
+    font-size: 0.95em;
+    font-weight: 600;
+    text-align: center;
+    background-color: transparent;
+    border: none;
+}
+
+.pulse-detail-host .popup-separator-menu-item,
+.pulse-detail-host .popup-separator-menu-item-separator {
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    border: none;
+}
+
+.pulse-detail-divider {
+    height: 1px;
+    min-height: 1px;
+    margin: 4px 0;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.pulse-detail-footer {
+    padding: 0;
+}
+
+.pulse-detail-light .pulse-detail-back:hover,
+.pulse-detail-light .pulse-detail-card:hover,
+.pulse-detail-light .pulse-detail-settings:hover {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+
+.pulse-detail-light .pulse-detail-card,
+.pulse-detail-light .pulse-detail-host .popup-menu-item,
+.pulse-detail-light .pulse-detail-host .nm-network-item,
+.pulse-detail-light .pulse-detail-host .bt-device-item {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.pulse-theme-button {
+    min-height: 34px;
+    border-radius: 12px;
+    padding: 6px 10px;
+    background-color: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.96);
+    font-weight: 600;
+}
+
+.pulse-theme-button:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Thin glass: keep rims and secondary labels readable without blurring every tile. */
+.pulse-glass-thin .pulse-sidebar-search {
+    background-color: rgba(0, 0, 0, 0.42);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: rgba(255, 255, 255, 0.98);
+}
+
+.pulse-glass-thin .pulse-sidebar-category,
+.pulse-glass-thin .pulse-sidebar-item-action,
+.pulse-glass-thin .pulse-size-label,
+.pulse-glass-thin .pulse-tray-label,
+.pulse-glass-thin .pulse-tile-subtitle,
+.pulse-glass-thin .pulse-media-subtitle,
+.pulse-glass-thin .pulse-media-time {
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.pulse-glass-thin .pulse-sidebar-item {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.pulse-glass-thin .pulse-sidebar-item-icon,
+.pulse-glass-thin .pulse-sidebar-item-title,
+.pulse-glass-thin .pulse-theme-button,
+.pulse-glass-thin .pulse-tile-icon,
+.pulse-glass-thin .pulse-tile-title,
+.pulse-glass-thin .pulse-media-title,
+.pulse-glass-thin .pulse-media-control-icon {
+    color: rgba(255, 255, 255, 0.98);
+}
+
+.pulse-glass-thin .pulse-tile:not(.pulse-tile-on):not(.pulse-media-themed),
+.pulse-glass-thin .pulse-tile-group,
+.pulse-glass-thin .pulse-media-tile:not(.pulse-media-themed) {
+    background-color: rgba(16, 16, 20, 0.48);
+    border-color: rgba(255, 255, 255, 0.38);
+}
+
+.pulse-glass-thin .pulse-slider-tile {
+    border-color: rgba(255, 255, 255, 0.46);
+}
+
+.pulse-glass-thin .pulse-detail-overlay {
+    border: none;
+}
+
+/* Light Control Center fill: dark ink and darker glass so tiles stay readable. */
+.pulse-panel-light .pulse-battery-icon,
+.pulse-panel-light .pulse-battery-label,
+.pulse-panel-light .pulse-edit-icon,
+.pulse-panel-light .pulse-cancel-icon,
+.pulse-panel-light .pulse-power-icon,
+.pulse-panel-light .pulse-tile-icon,
+.pulse-panel-light .pulse-tile-title,
+.pulse-panel-light .pulse-tile-group-icon,
+.pulse-panel-light .pulse-media-title,
+.pulse-panel-light .pulse-media-control-icon,
+.pulse-panel-light .pulse-media-source-icon,
+.pulse-panel-light .pulse-slider-icon {
+    color: rgba(18, 18, 22, 0.92);
+}
+
+.pulse-panel-light .pulse-tile-subtitle,
+.pulse-panel-light .pulse-media-subtitle,
+.pulse-panel-light .pulse-media-time {
+    color: rgba(18, 18, 22, 0.62);
+}
+
+.pulse-panel-light .pulse-edit-button,
+.pulse-panel-light .pulse-cancel-button,
+.pulse-panel-light .pulse-power-button {
+    background-color: rgba(0, 0, 0, 0.08);
+    color: rgba(18, 18, 22, 0.82);
+}
+
+.pulse-panel-light .pulse-edit-button:hover,
+.pulse-panel-light .pulse-cancel-button:hover,
+.pulse-panel-light .pulse-power-button:hover {
+    background-color: rgba(0, 0, 0, 0.14);
+}
+
+.pulse-panel-light .pulse-page-dot {
+    background-color: rgba(18, 18, 22, 0.28);
+}
+
+.pulse-panel-light .pulse-page-dot-active {
+    background-color: rgba(18, 18, 22, 0.88);
+}
+
+.pulse-panel-light .pulse-tile:not(.pulse-tile-on):not(.pulse-media-themed),
+.pulse-panel-light .pulse-tile-group,
+.pulse-panel-light .pulse-media-tile:not(.pulse-media-themed),
+.pulse-panel-light .pulse-slider-tile {
+    background-color: rgba(0, 0, 0, 0.10);
+    border-color: rgba(0, 0, 0, 0.16);
+    color: rgba(18, 18, 22, 0.96);
+}
+
+.pulse-panel-light .pulse-tile:not(.pulse-tile-on):not(.pulse-media-themed):hover,
+.pulse-panel-light .pulse-tile-group:hover,
+.pulse-panel-light .pulse-media-tile:not(.pulse-media-themed):hover {
+    background-color: rgba(0, 0, 0, 0.16);
+}
+
+.pulse-panel-light .pulse-tile-on .pulse-tile-icon,
+.pulse-panel-light .pulse-tile-on .pulse-tile-title,
+.pulse-panel-light .pulse-tile-on .pulse-tile-subtitle,
+.pulse-panel-light .pulse-tile-group-member-on .pulse-tile-group-icon {
+    color: rgba(255, 255, 255, 0.98);
+}
+
+.pulse-color-mode-row {
+    spacing: 8px;
+    padding-bottom: 8px;
+}
+
+.pulse-color-mode {
+    padding: 6px 10px;
+}
+
+.pulse-color-side-actions {
+    spacing: 6px;
+    padding-top: 2px;
+}
+
+.pulse-color-default,
+.pulse-color-all {
+    margin: 0;
+}
+
+.pulse-color-all-active,
+.pulse-color-all-active:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+}
+
+.pulse-panel-color-pick .pulse-tile,
+.pulse-panel-color-pick .pulse-slider-tile,
+.pulse-panel-color-pick .pulse-media-tile,
+.pulse-panel-color-pick .pulse-tile-group {
+    transition-duration: 0ms;
+}
+
+.pulse-tile-color-target,
+.pulse-tile-color-target:hover {
+    border: 2px solid rgba(255, 255, 255, 0.96);
+}
+
+.pulse-tile-on.pulse-tile-color-target,
+.pulse-tile-on.pulse-tile-color-target:hover {
+    border: 2px solid rgba(255, 255, 255, 0.96);
+}
+
+.pulse-color-swatches {
+    spacing: 8px;
+    padding: 8px 0 4px 0;
+}
+
+.pulse-color-swatch-row {
+    spacing: 8px;
+}
+
+.pulse-color-swatch-head {
+    spacing: 8px;
+}
+
+.pulse-color-swatch,
+.pulse-color-swatch:hover,
+.pulse-color-swatch:active,
+.pulse-color-swatch:focus,
+.pulse-color-swatch:checked {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    max-width: 28px;
+    max-height: 28px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 0;
+    margin: 0;
+}
+
+.pulse-color-add,
+.pulse-color-add:hover,
+.pulse-color-add:active,
+.pulse-color-add:focus {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.pulse-color-save {
+    min-height: 0;
+    min-width: 0;
+    padding: 2px 8px;
+    margin: 0;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.72em;
+    font-weight: 600;
+}
+
+.pulse-color-save:hover,
+.pulse-color-save:active {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.pulse-color-add-label {
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+}
+
+.pulse-color-actions {
+    spacing: 6px;
+}
+
+.pulse-color-picker {
+    spacing: 10px;
+    padding: 8px 0 4px 0;
+}
+
+.pulse-color-picker-top {
+    spacing: 14px;
+}
+
+.pulse-color-wheel {
+    width: 168px;
+    height: 168px;
+}
+
+.pulse-color-preview {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: #0a84ff;
+}
+
+.pulse-color-value {
+    height: 18px;
+    border-radius: 9px;
+}
+
+.pulse-color-rgb-row {
+    spacing: 10px;
+}
+
+.pulse-color-rgb-label {
+    width: 16px;
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 700;
+}
+

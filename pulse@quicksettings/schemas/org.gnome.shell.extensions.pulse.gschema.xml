@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- Copyright (C) 2026 a.lechoev -->
+<schemalist gettext-domain="pulse@quicksettings">
+  <schema id="org.gnome.shell.extensions.pulse" path="/org/gnome/shell/extensions/pulse/">
+    <key name="layout" type="s">
+      <default>''</default>
+      <summary>Tile layout</summary>
+      <description>
+        JSON array of tile placements: id, colSpan, rowSpan, hidden.
+        Slider entries also store orientation, horizontal or vertical.
+        An empty string restores the default layout.
+      </description>
+    </key>
+    <key name="tile-scale" type="d">
+      <default>1.0</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Tile size</summary>
+      <description>
+        Fraction of the screen-fitted maximum tile size. 1.0 is the current
+        design size, which is also the maximum.
+      </description>
+    </key>
+    <key name="tile-radius" type="d">
+      <default>0.583333</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Tile corner radius</summary>
+      <description>
+        Fraction of the maximum tile corner radius. 0 is square, 1 makes a
+        1×1 tile a circle. The default matches the current 28px design radius.
+      </description>
+    </key>
+    <key name="panel-radius" type="d">
+      <default>0.566667</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Panel corner radius</summary>
+      <description>
+        Corner radius of the glass cards. 0 is square, 1 is a 60px corner
+        that still leaves a rectangular card. The size follows the display
+        scale and the board scale. The Control Center and the edit window
+        use the same radius. The default is 34px.
+      </description>
+    </key>
+    <key name="panel-opacity" type="d">
+      <default>0.88</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Panel scrim density</summary>
+      <description>
+        Density of the tinted scrim over the blurred panel backdrop. 0 asks
+        for the thinnest fill, 1 is a solid fill. Tile buttons keep their own
+        fill. Auto-scrim may raise the fill when the requested value would
+        hide labels.
+      </description>
+    </key>
+    <key name="panel-blur" type="d">
+      <default>0.55</default>
+      <range min="0.0" max="1.0"/>
+      <summary>Panel backdrop blur</summary>
+      <description>
+        Strength of the background blur on the command-center shell. 0 turns
+        the blur off, 1 is the strongest frost. Independent of scrim density.
+      </description>
+    </key>
+    <key name="panel-auto-scrim" type="b">
+      <default>true</default>
+      <summary>Keep panel contrast readable</summary>
+      <description>
+        When the scrim is pulled toward transparent, raise a minimum fill and
+        strengthen rims and secondary text so labels stay readable.
+      </description>
+    </key>
+    <key name="media-art-color" type="b">
+      <default>true</default>
+      <summary>Paint the media tile with album color</summary>
+      <description>
+        While a media player has a track, tint the media tile with the album
+        art color, including pause. With no media, the tile keeps the user
+        Off color or glass.
+      </description>
+    </key>
+    <key name="tile-colors" type="s">
+      <default>''</default>
+      <summary>Active tile colors</summary>
+      <description>
+        JSON object with optional shared and per-tile colors for the on state,
+        and sharedOff plus tilesOff for the off state.
+        tilesOff also stores header-edit, header-cancel, and header-power.
+        panel stores the Control Center scrim color.
+        An empty string restores the built-in colors.
+      </description>
+    </key>
+  </schema>
+</schemalist>

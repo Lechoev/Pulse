@@ -1,0 +1,12 @@
+{
+  "uuid": "pulse@quicksettings",
+  "name": "Pulse",
+  "description": "Modern Quick Settings replacement with an editable tile grid, glass panel, and Material You inspired controls.",
+  "shell-version": [
+    "51"
+  ],
+  "url": "https://github.com/islam/Pulse",
+  "version": "0.1.0",
+  "settings-schema": "org.gnome.shell.extensions.pulse",
+  "gettext-domain": "pulse@quicksettings"
+}
