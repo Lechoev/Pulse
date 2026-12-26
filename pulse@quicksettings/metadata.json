@@ -5,8 +5,9 @@
   "shell-version": [
     "51"
   ],
-  "url": "https://github.com/islam/Pulse",
-  "version": "0.1.0",
+  "url": "https://github.com/Lechoev/Pulse",
+  "version": 1,
+  "version-name": "0.1.0",
   "settings-schema": "org.gnome.shell.extensions.pulse",
   "gettext-domain": "pulse@quicksettings"
 }

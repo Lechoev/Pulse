@@ -9,7 +9,7 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as SystemActions from 'resource:///org/gnome/shell/misc/systemActions.js';
 
 /**
- * Header power button with Suspend / Restart / Power Off / Log Out.
+ * Header power button with Suspend / Restart / Power Off.
  */
 export const PulsePowerButton = GObject.registerClass({
     Signals: {
@@ -53,9 +53,6 @@ export const PulsePowerButton = GObject.registerClass({
         });
         this._addItem('system-shutdown-symbolic', 'Power Off', () => {
             this._actions.activatePowerOff();
-        });
-        this._addItem('system-log-out-symbolic', 'Log Out', () => {
-            this._actions.activateLogout();
         });
 
         this.connect('clicked', () => this._onClicked());
